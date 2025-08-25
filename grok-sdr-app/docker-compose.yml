@@ -1,32 +1,38 @@
-
-version: "3.9"
 services:
-  mongo:
-    image: mongo:7
-    ports: ["27017:27017"]
-    volumes:
-      - mongo_data:/data/db
-
   backend:
-    build: ./backend
-    environment:
-      MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/grok_sdr}
-      GROK_API_KEY: ${GROK_API_KEY:-}
-      NODE_ENV: development
-      PORT: 8080
+    build:
+      context: . # repo root
+      dockerfile: backend/Dockerfile
+    env_file: backend/.env
+    ports:
+      - "8080:8080"
     depends_on:
       - mongo
-    ports: ["8080:8080"]
     volumes:
-      - ./backend:/app
-    command: ["node","src/server.js"]
+      - ./backend:/app:delegated
+      - /app/node_modules # keep container-installed deps
 
   frontend:
-    build: ./frontend
-    ports: ["5173:5173"]
+    build:
+      context: . # repo root
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE=http://localhost:8080
+    depends_on:
+      - backend
     volumes:
-      - ./frontend:/app
-    command: ["npm","run","dev","--","--host"]
+      - ./frontend:/app:delegated
+      - /app/node_modules # keep container-installed deps
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
 
 volumes:
   mongo_data:
