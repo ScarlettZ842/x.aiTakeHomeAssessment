@@ -25,7 +25,7 @@ It demonstrates how to integrate Grok into a sales prospecting workflow with lea
 ```bash
 # 1. Clone and unzip the repo
 # 2. Setup environment variables
-frontend & backend folder npm install
+frontend and backend folders use npm install
 
 # (Optional) Add your Grok API key and MongoDB URL to .env
 # GROK_API_KEY=your_api_key
