@@ -1,0 +1,114 @@
+body {
+  min-height: 100vh;
+  background: #eff6ff;
+  font-family: system-ui, sans-serif;
+}
+header.xai-header {
+  background: #2563eb;
+  color: #fff;
+  padding: 32px 0 24px 0;
+  text-align: center;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+.xai-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.xai-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #f3f4f6;
+}
+.xai-input {
+  border: 1px solid #f3f4f6;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-right: 8px;
+  font-size: 16px;
+  outline: none;
+}
+.xai-button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08);
+}
+.xai-select {
+  border: 1px solid #f3f4f6;
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-width: 160px;
+  font-size: 16px;
+  outline: none;
+}
+.xai-lead-row {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.xai-lead-name {
+  font-weight: 500;
+}
+.xai-lead-stage {
+  font-size: 13px;
+  color: #2563eb;
+  margin-left: 12px;
+}
+.xai-lead-score {
+  font-size: 13px;
+  color: #1e293b;
+  margin-left: 12px;
+}
+.xai-lead-panel {
+  margin-top: 20px;
+  padding: 16px;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+.xai-interaction {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eff6ff;
+}
+.xai-interaction-role-assistant {
+  color: #2563eb;
+}
+.xai-interaction-role-user {
+  color: #1e293b;
+}
+.xai-interaction-date {
+  font-size: 13px;
+  color: #1e293b;
+  margin-top: 2px;
+}
+.xai-interaction-history {
+  max-height: 220px;
+  overflow-y: auto;
+  background: #f3f4f6;
+  padding: 16px;
+  border-radius: 8px;
+}
+.xai-eval-note {
+  color: #2563eb;
+}
+.xai-error {
+  color: red;
+  margin-top: 10px;
+}
+.xai-pre {
+  white-space: pre-wrap;
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 16px;
+}
