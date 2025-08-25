@@ -44,6 +44,12 @@ header.xai-header {
   margin-left: 8px;
   box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08);
 }
+
+.xai-button:disabled {
+  background: #d1d5db;
+  color: #888;
+  cursor: not-allowed;
+}
 .xai-select {
   border: 1px solid #f3f4f6;
   border-radius: 6px;
@@ -62,7 +68,6 @@ header.xai-header {
 .xai-lead-stage {
   font-size: 13px;
   color: #2563eb;
-  margin-left: 12px;
 }
 .xai-lead-score {
   font-size: 13px;
@@ -111,4 +116,19 @@ header.xai-header {
   padding: 12px;
   border-radius: 6px;
   margin-top: 16px;
+}
+.xai-remove-button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  font-size: 0.8em;
+  background: #e74c3c;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  min-width: unset;
+  height: 24px;
 }

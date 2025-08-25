@@ -35,6 +35,26 @@ router.put("/:id", async (req, res) => {
   const doc = await Lead.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
   });
+  // Recalculate score if weights are updated
+  if (req.body.weights) {
+    // Get the most recent evaluation results for this lead
+    const Eval = require("../models/Eval");
+    const evals = await Eval.find({ leadId: doc._id });
+    if (evals.length > 0) {
+      // Calculate weighted score using the latest results
+      const weights = doc.weights || {};
+      let weightedSum = 0;
+      let totalWeight = 0;
+      for (const r of evals) {
+        const w = Number(weights[r.dimension]) || 1;
+        weightedSum += r.score * w;
+        totalWeight += w;
+      }
+      const weightedAvg = totalWeight > 0 ? weightedSum / totalWeight : 0;
+      doc.score = weightedAvg;
+      await doc.save();
+    }
+  }
   res.json(doc);
 });
 

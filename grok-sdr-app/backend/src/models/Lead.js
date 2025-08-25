@@ -12,7 +12,7 @@ const LeadSchema = new mongoose.Schema(
     stage: {
       type: String,
       default: "New",
-      enum: ["New", "Contacted", "Qualified", "Converted", "Lost"],
+      enum: ["New", "Contacted", "Converted", "Lost"],
     },
   },
   { timestamps: true }
