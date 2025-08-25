@@ -1,0 +1,32 @@
+
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    environment:
+      MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/grok_sdr}
+      GROK_API_KEY: ${GROK_API_KEY:-}
+      NODE_ENV: development
+      PORT: 8080
+    depends_on:
+      - mongo
+    ports: ["8080:8080"]
+    volumes:
+      - ./backend:/app
+    command: ["node","src/server.js"]
+
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    volumes:
+      - ./frontend:/app
+    command: ["npm","run","dev","--","--host"]
+
+volumes:
+  mongo_data:
